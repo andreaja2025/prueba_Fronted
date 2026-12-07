@@ -1,0 +1,171 @@
+/* =========================================================
+   Altura Cowork · styles.css
+   Enfoque mobile-first: los estilos base son para celular y
+   las media queries (min-width) van al final del archivo.
+
+   1. Tokens del sistema de diseño
+   2. Reset
+   3. Base y utilidades
+   4. Botones y formularios
+   5. Encabezado y menú
+   6. Hero
+   7. Nosotros
+   8. Espacios
+   9. Preguntas frecuentes y boletín
+   10. Opiniones (carrusel)
+   11. Pie de página
+   12. Precios (plus)
+   13. Responsive (768px y 1024px)
+   ========================================================= */
+
+/* ---------- 1. Tokens del sistema de diseño ---------- */
+:root {
+  --color-bg: #0F1720;
+  --color-surface: #1A2535;
+  --color-footer: #131D2A;
+  --color-accent: #FFB347;
+  --color-accent-hover: #FFC46E;
+  --color-accent-soft: rgba(255, 179, 71, 0.15);
+  --color-text: #FFFFFF;
+  --color-muted: #94A3B8;
+  --color-on-accent: #0F1720;
+  --color-error: #FF6B6B;
+  --color-border: rgba(148, 163, 184, 0.2);
+
+  --font-base: "Poppins", system-ui, sans-serif;
+
+  --radius-pill: 999px;
+  --radius-card: 20px;
+
+  --header-height: 4.5rem;
+  --container-width: 70rem;
+  --transition: 0.2s ease;
+}
+
+/* ---------- 2. Reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* ---------- 3. Base y utilidades ---------- */
+body {
+  min-width: 320px;
+  font-family: var(--font-base);
+  font-size: 1rem;
+  line-height: 1.6;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+p {
+  color: var(--color-muted);
+}
+
+/* Foco visible y con buen contraste para navegar con teclado */
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* El header es fijo: las secciones dejan espacio al llegar por un enlace */
+section[id],
+.testimonial-card {
+  scroll-margin-top: var(--header-height);
+}
+
+.container {
+  width: min(100% - 2.5rem, var(--container-width));
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: clamp(3.5rem, 8vw, 6rem);
+}
+
+.section-tag {
+  display: inline-block;
+  margin-bottom: 1rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-accent-soft);
+  color: var(--color-accent);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.section-title {
+  margin-bottom: 1rem;
+  font-size: clamp(1.5rem, 1.1rem + 2vw, 2.25rem);
+}
+
+.section-text {
+  max-width: 34rem;
+  margin-bottom: 1.5rem;
+}
+
+.section-header {
+  margin-bottom: 2rem;
+}
+
+/* Oculta el texto a la vista, pero lo deja para lectores de pantalla */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
