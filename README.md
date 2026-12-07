@@ -1,39 +1,35 @@
 # Altura Cowork
 
-Landing page de Altura Cowork, hecha para el simulacro de la prueba técnica frontend de Riwi.
+Landing page de Altura Cowork para el simulacro de la prueba técnica frontend de Riwi.
 
-La hice con HTML y CSS propio, sin Bootstrap ni Tailwind y sin nada de JavaScript. Para verla solo hay que abrir `index.html` en el navegador.
+La hice con HTML y CSS, sin Bootstrap ni Tailwind y sin JavaScript. Para verla solo hay que abrir `index.html` en el navegador.
 
-## Cómo está organizado
+## Carpetas
 
 ```
 index.html
 css/styles.css
 assets/img/coworking.png
-assets/icons/
+assets/icons/   (menu, monitor, key y users en .svg)
 ```
 
-En `styles.css` dejé un índice al principio y cada sección del sitio tiene su bloque de estilos, en el mismo orden en que aparece en la página. Las media queries quedaron todas al final. La imagen de "Nosotros" la saqué del diseño de referencia del PDF.
+Los íconos los descargué de Lucide y la imagen de "Nosotros" la saqué del diseño de referencia.
 
-Los íconos los puse directamente dentro del HTML (son de Lucide), por eso la carpeta `icons` está vacía.
+En `styles.css` primero están las variables y el reset, después cada sección en el mismo orden de la página, y al final las media queries para tablet (768px) y escritorio (1024px).
 
-## Cosas que me pueden preguntar
+## Cómo hice algunas cosas
 
-### Por qué no usé div en todo
+### Etiquetas
 
-Usé `header`, `nav`, `main`, `section` y `footer` porque con eso el lector de pantalla entiende cómo está armada la página y la persona puede saltar directo al menú o al contenido. Con divs todo sería igual para el lector.
+Usé `header`, `nav`, `main`, `section` y `footer` en vez de puros div, porque así el lector de pantalla entiende las partes de la página.
 
-Las preguntas frecuentes están con `details` y `summary` porque ya abren y cierran solas y funcionan con el teclado.
+- Las preguntas frecuentes están con `details` y `summary`, que abren y cierran sin JavaScript.
+- Cada opinión es un `article`, y la cita va en un `blockquote`.
+- Los espacios y los planes los hice como listas (`ul`).
 
-Cada opinión es un `article`, con la cita dentro de un `blockquote` y el nombre de la persona en el `figcaption`.
+### Menú del celular sin JavaScript
 
-Los espacios y los planes son listas `ul` porque son varios elementos iguales.
-
-Los div que quedaron son los que necesité para el layout, por ejemplo el `.container` o las columnas del grid.
-
-### El menú sin JavaScript
-
-Usé un checkbox escondido y un `label` que funciona como el botón de "Menú". Cuando le das clic al label se marca el checkbox, y en el CSS tengo esto:
+Hay un checkbox escondido y un `label` que hace de botón "Menú". Cuando le das clic al label se marca el checkbox, y con CSS muestro la lista:
 
 ```css
 .nav-toggle-input:checked ~ .nav-list {
@@ -41,23 +37,22 @@ Usé un checkbox escondido y un `label` que funciona como el botón de "Menú". 
 }
 ```
 
-O sea, si el checkbox está marcado, se muestra la lista. El checkbox lo escondí con `.visually-hidden` y no con `display: none` para que se pueda abrir con Tab y la barra espaciadora. Desde 768px el botón desaparece y el menú queda en una sola fila.
+Desde 768px el botón se esconde y el menú queda en una fila.
 
-### El carrusel sin JavaScript
+### Carrusel de opiniones sin JavaScript
 
-En celular las tarjetas están en un flex con `overflow-x: auto`, así que se pueden deslizar de lado, y con `scroll-snap` cada tarjeta queda bien ubicada cuando sueltas el dedo. Los botones 1, 2 y 3 son enlaces normales a `#testimonial-1`, `#testimonial-2` y `#testimonial-3`, y el navegador mueve el carrusel hasta la tarjeta. En escritorio caben las tres, así que lo cambio a un grid de 3 columnas y escondo los botones.
+En el celular las tarjetas están en fila con `overflow-x: auto`, entonces se pueden deslizar, y `scroll-snap` las deja bien ubicadas. Los botones 1, 2 y 3 son enlaces a `#testimonial-1`, `#testimonial-2` y `#testimonial-3`. En escritorio se ven las tres tarjetas, así que escondo los botones.
 
 ### Otras cosas
 
-- Los colores y medidas del diseño están como variables en `:root`, para cambiarlos en un solo lugar.
-- El header es `sticky`, entonces les puse `scroll-margin-top` a las secciones para que el header no tape el título cuando llegas desde el menú.
-- El fondo del hero es solo CSS: un `radial-gradient` para la luz y un `repeating-linear-gradient` para las líneas diagonales.
-- El error del correo sale con `:user-invalid`, que solo se activa después de que la persona escribió algo. Para navegadores que no lo soportan dejé `:invalid:not(:placeholder-shown)`.
-- Los títulos usan `clamp()` para crecer con la pantalla sin necesidad de media queries.
-- No usé `!important`, ni estilos en línea, ni selectores por id.
+- Los colores están como variables en `:root`.
+- El fondo del hero es solo CSS, con `radial-gradient` y `repeating-linear-gradient`.
+- El error del correo se muestra con `:user-invalid`.
+- Los títulos usan `clamp()` para cambiar de tamaño según la pantalla.
+- No usé `!important`, ni estilos en línea, ni selectores con id.
 
-## Lo que falta revisar
+## Pendiente
 
-- Pasarlo por validator.w3.org.
-- Probarlo en 320px para confirmar que no aparece scroll horizontal.
-- Recorrer toda la página solo con el teclado.
+- Pasarla por validator.w3.org
+- Probarla en 320px
+- Recorrerla solo con el teclado

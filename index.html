@@ -1,50 +1,38 @@
 <!DOCTYPE html>
-<!-- lang="es" para que el lector de pantalla pronuncie en español y el navegador no ofrezca traducir -->
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <!-- Sin el viewport el celular muestra la página "de escritorio" en miniatura y las media queries no sirven -->
+  <!-- Para que en el celular la página se vea a su tamaño real y funcionen las media queries -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Altura Cowork | Espacios de coworking en Medellín</title>
-  <!-- Es el texto que sale debajo del título en los resultados de Google -->
-  <meta name="description" content="Altura Cowork: escritorios flexibles, oficinas privadas y salas de reunión en El Poblado, Laureles y Envigado, Medellín.">
+  <meta name="description" content="Altura Cowork: escritorios flexibles, oficinas privadas y salas de reunión en El Poblado, Laureles y Envigado.">
 
-  <!-- preconnect abre la conexión con Google Fonts antes de pedir la fuente, así carga más rápido -->
+  <!-- Fuente Poppins, copiada de Google Fonts con los pesos 400, 500, 600 y 700 -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <!-- Solo pido los 4 pesos que pide el sistema de diseño (400, 500, 600 y 700).
-       display=swap muestra el texto con una fuente del sistema mientras Poppins termina de cargar -->
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <!-- =====================================================
-       ENCABEZADO
-       El id="home" va aquí porque "Inicio" y "Volver arriba" llevan al tope de la página.
-       ===================================================== -->
+
+  <!-- ========== ENCABEZADO ========== -->
+  <!-- id="home" porque "Inicio" y "Volver arriba" llevan aquí -->
   <header class="site-header" id="home">
-    <!-- Este div sí es necesario: .container limita el ancho y centra el contenido,
-         y el fondo del header debe seguir ocupando toda la pantalla -->
     <div class="container header-inner">
-      <!-- El logo es un enlace porque al tocarlo se vuelve al inicio -->
       <a class="logo" href="#home">Altura <span class="logo-tag">Cowork</span></a>
 
-      <!-- Uso <nav> y no <div> porque es un landmark: el lector de pantalla lo anuncia y deja saltar a él.
-           aria-label lo diferencia de los otros dos <nav> (indicadores del carrusel y pie de página) -->
-      <nav class="main-nav" aria-label="Navegación principal">
-        <!-- MENÚ MÓVIL SIN JAVASCRIPT:
-             1. Este checkbox guarda el estado abierto/cerrado (marcado = abierto).
-             2. El <label for="nav-toggle"> es el botón "Menú": al hacer clic en un label se marca su checkbox.
-             3. En el CSS, .nav-toggle-input:checked ~ .nav-list muestra la lista.
-             El checkbox se oculta con .visually-hidden y no con display:none
-             para que siga recibiendo el foco con Tab y se pueda abrir con la barra espaciadora. -->
+      <!-- aria-label le pone nombre al menú para los lectores de pantalla -->
+      <nav class="main-nav" aria-label="Menú principal">
+        <!-- Menú sin JavaScript: este checkbox guarda si el menú está abierto o cerrado.
+             El label de abajo es el botón "Menú": al darle clic marca el checkbox. -->
         <input class="nav-toggle-input visually-hidden" type="checkbox" id="nav-toggle">
         <label class="nav-toggle" for="nav-toggle">
-          <!-- Ícono decorativo: el texto "Menú" ya dice qué es, por eso aria-hidden -->
-          <svg class="nav-toggle-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <!-- alt vacío porque el ícono es decorativo, ya dice "Menú" al lado -->
+          <img src="assets/icons/menu.svg" alt="" width="18" height="18">
           Menú
         </label>
-        <!-- Es una lista porque son varios enlaces del mismo tipo; el lector anuncia "lista, 6 elementos" -->
+
         <ul class="nav-list">
           <li><a class="nav-link" href="#home">Inicio</a></li>
           <li><a class="nav-link" href="#about">Nosotros</a></li>
@@ -57,114 +45,87 @@
     </div>
   </header>
 
-  <!-- <main> envuelve el contenido principal (solo hay uno por página); header y footer quedan por fuera -->
   <main>
-    <!-- =====================================================
-         HERO
-         aria-labelledby le da a la sección el nombre de su título,
-         así el lector anuncia "región: Espacios que impulsan tu forma de trabajar"
-         ===================================================== -->
-    <section class="hero" id="hero" aria-labelledby="hero-title">
+
+    <!-- ========== HERO ========== -->
+    <section class="hero" id="hero">
       <div class="container hero-content">
-        <!-- El único <h1> de la página. El span solo sirve para pintar la primera parte en ámbar;
-             el título se sigue leyendo completo y de corrido -->
-        <h1 class="hero-title" id="hero-title">
+        <!-- El único h1 de la página. El span es solo para pintar esa parte de ámbar -->
+        <h1 class="hero-title">
           <span class="hero-title-accent">Espacios que impulsan</span>
           tu forma de trabajar
         </h1>
         <p class="hero-text">Escritorios, oficinas y salas listas para que tu equipo se concentre, se reúna y crezca sin preocuparse por nada más.</p>
 
-        <!-- No hay backend, por eso el action apunta a la misma sección y la página no se va a otro lado -->
-        <form class="email-form hero-form" action="#hero">
-          <!-- El label existe aunque no se vea: el placeholder desaparece al escribir y no sirve de etiqueta.
-               for="hero-email" lo conecta con el input por su id -->
+        <!-- No hay backend, por eso el action lleva a la misma sección -->
+        <form class="email-form" action="#hero">
+          <!-- El label no se ve, pero el lector de pantalla sí lo lee -->
           <label class="visually-hidden" for="hero-email">Correo electrónico</label>
-          <!-- type="email": el navegador valida el formato y el celular muestra el teclado con @.
-               required: no deja enviar vacío. autocomplete="email": ofrece el correo guardado -->
           <input class="form-input" type="email" id="hero-email" name="email" placeholder="tucorreo@ejemplo.com" autocomplete="email" required>
-          <!-- Es <button> porque es una acción (enviar); los enlaces <a> son para navegar -->
           <button class="btn btn-primary" type="submit">Reservar visita</button>
-          <!-- Mensaje de error oculto: el CSS lo muestra solo cuando el correo no es válido (:user-invalid) -->
-          <p class="form-error">Escribe un correo válido, por ejemplo nombre@dominio.com.</p>
+          <!-- Este mensaje está oculto y el CSS lo muestra si el correo está mal escrito -->
+          <p class="form-error">Escribe un correo válido, por ejemplo nombre@correo.com</p>
         </form>
       </div>
     </section>
 
-    <!-- =====================================================
-         NOSOTROS
-         Dos columnas con CSS Grid desde 768px: texto a la izquierda, imagen a la derecha.
-         ===================================================== -->
-    <section class="about section" id="about" aria-labelledby="about-title">
+    <!-- ========== NOSOTROS ========== -->
+    <section class="section" id="about">
       <div class="container about-grid">
-        <!-- Este div agrupa la etiqueta, el título, el texto y el botón para que sean UNA columna del grid -->
-        <div class="about-content">
-          <!-- La etiqueta "Nosotros" es un <p> y no un título: si fuera <h2> habría dos títulos seguidos -->
+        <div>
           <p class="section-tag">Nosotros</p>
-          <h2 class="section-title" id="about-title">Un lugar pensado para concentrarte y conectar</h2>
+          <h2 class="section-title">Un lugar pensado para concentrarte y conectar</h2>
           <p class="section-text">Tenemos tres sedes en El Poblado, Laureles y Envigado con internet de fibra, café de origen y comunidad. Llegas con tu portátil y nosotros nos encargamos del resto.</p>
-          <!-- Se ve como botón pero es <a> porque lleva a otra sección (navegación).
-               La flecha es decorativa: el lector no tiene que leer "flecha derecha" -->
-          <a class="btn btn-primary" href="#spaces">Ver espacios <span aria-hidden="true">→</span></a>
+          <!-- Es un enlace (a) y no un button porque lleva a otra sección -->
+          <a class="btn btn-primary" href="#spaces">Ver espacios →</a>
         </div>
-        <!-- width y height reservan el espacio antes de que cargue la imagen, así el contenido no "salta".
-             loading="lazy" porque no está en el primer pantallazo: solo se descarga al acercarse con el scroll.
-             El alt describe lo que muestra porque la imagen aporta contenido (no es decorativa) -->
-        <img class="about-image" src="assets/img/coworking.png" alt="Ilustración de dos personas trabajando con sus portátiles en una mesa compartida de coworking, bajo lámparas colgantes" width="800" height="601" loading="lazy">
+        <!-- loading="lazy" porque la imagen no se ve al abrir la página, carga cuando bajas -->
+        <img class="about-image" src="assets/img/coworking.png" alt="Dos personas trabajando con sus portátiles en una mesa de coworking" width="800" height="601" loading="lazy">
       </div>
     </section>
 
-    <!-- =====================================================
-         ESPACIOS
-         Móvil: una columna. Desde 768px: intro a la izquierda y tarjetas a la derecha.
-         ===================================================== -->
-    <section class="spaces section" id="spaces" aria-labelledby="spaces-title">
+    <!-- ========== ESPACIOS ========== -->
+    <section class="section" id="spaces">
       <div class="container spaces-grid">
-        <div class="spaces-intro">
+        <div>
           <p class="section-tag">Espacios</p>
-          <h2 class="section-title" id="spaces-title">Planes para cada etapa de tu equipo</h2>
+          <h2 class="section-title">Planes para cada etapa de tu equipo</h2>
           <p class="section-text">Freelancers, startups y equipos remotos ya trabajan con nosotros todos los días.</p>
         </div>
 
-        <!-- El enunciado dice "lista de 3 espacios", así que uso <ul>. Cada tarjeta tiene <h3>
-             porque va dentro de una sección con <h2> (la jerarquía no salta niveles) -->
+        <!-- Uso una lista porque son 3 espacios del mismo tipo -->
         <ul class="space-list">
           <li class="space-card">
-            <!-- Íconos SVG de Lucide dentro del HTML: no hacen peticiones extra y toman el color
-                 del texto (stroke="currentColor"), por eso los pinto desde el CSS -->
-            <span class="space-icon" aria-hidden="true">
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-            </span>
-            <h3 class="space-title">Escritorio flexible</h3>
-            <p class="space-text">Elige cualquier puesto libre y trabaja el día que quieras.</p>
+            <img class="space-icon" src="assets/icons/monitor.svg" alt="" width="40" height="40">
+            <div>
+              <h3 class="space-title">Escritorio flexible</h3>
+              <p class="space-text">Elige cualquier puesto libre y trabaja el día que quieras.</p>
+            </div>
           </li>
           <li class="space-card">
-            <span class="space-icon" aria-hidden="true">
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6M15.5 7.5l3 3L22 7l-3-3"/></svg>
-            </span>
-            <h3 class="space-title">Oficina privada</h3>
-            <p class="space-text">Un espacio cerrado para tu equipo, con llave y mobiliario incluido.</p>
+            <img class="space-icon" src="assets/icons/key.svg" alt="" width="40" height="40">
+            <div>
+              <h3 class="space-title">Oficina privada</h3>
+              <p class="space-text">Un espacio cerrado para tu equipo, con llave y mobiliario incluido.</p>
+            </div>
           </li>
           <li class="space-card">
-            <span class="space-icon" aria-hidden="true">
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-            </span>
-            <h3 class="space-title">Salas de reunión</h3>
-            <p class="space-text">Resérvalas por horas, con pantalla y videollamada listas.</p>
+            <img class="space-icon" src="assets/icons/users.svg" alt="" width="40" height="40">
+            <div>
+              <h3 class="space-title">Salas de reunión</h3>
+              <p class="space-text">Resérvalas por horas, con pantalla y videollamada listas.</p>
+            </div>
           </li>
         </ul>
       </div>
     </section>
 
-    <!-- =====================================================
-         PREGUNTAS FRECUENTES + BOLETÍN
-         ===================================================== -->
-    <section class="faq section" id="faq" aria-labelledby="faq-title">
+    <!-- ========== PREGUNTAS FRECUENTES Y BOLETÍN ========== -->
+    <section class="section" id="faq">
       <div class="container faq-grid">
-        <!-- Columna izquierda: preguntas -->
-        <div class="faq-list">
-          <h2 class="section-title" id="faq-title">Preguntas frecuentes</h2>
-          <!-- <details> y <summary> forman un acordeón nativo: abren y cierran sin JavaScript,
-               funcionan con teclado (Enter o espacio) y el lector anuncia "expandido / contraído" -->
+        <div>
+          <h2 class="section-title">Preguntas frecuentes</h2>
+          <!-- details y summary abren y cierran la respuesta sin JavaScript -->
           <details class="faq-item">
             <summary class="faq-question">¿Puedo visitar antes de pagar?</summary>
             <p class="faq-answer">Sí. Reserva una visita gratis y trabaja un día completo con nosotros.</p>
@@ -179,122 +140,108 @@
           </details>
         </div>
 
-        <!-- Columna derecha: boletín. Su título es <h3> porque está dentro de la sección de preguntas (que tiene el <h2>) -->
-        <div class="newsletter">
+        <div>
+          <!-- h3 porque está dentro de la sección de preguntas, que ya tiene su h2 -->
           <h3 class="newsletter-title">¿Quieres conocer Altura?</h3>
           <p class="newsletter-text">Suscríbete a nuestro boletín y recibe eventos, promociones y novedades de la comunidad.</p>
-          <!-- Mismo patrón que el formulario del hero; el id del input cambia porque los id no se pueden repetir -->
           <form class="email-form" action="#faq">
             <label class="visually-hidden" for="newsletter-email">Correo electrónico</label>
             <input class="form-input" type="email" id="newsletter-email" name="email" placeholder="tucorreo@ejemplo.com" autocomplete="email" required>
             <button class="btn btn-primary" type="submit">Suscribirme</button>
-            <p class="form-error">Escribe un correo válido, por ejemplo nombre@dominio.com.</p>
+            <p class="form-error">Escribe un correo válido, por ejemplo nombre@correo.com</p>
           </form>
         </div>
       </div>
     </section>
 
-    <!-- =====================================================
-         OPINIONES (carrusel sin JavaScript)
-         ===================================================== -->
-    <section class="testimonials section" id="testimonials" aria-labelledby="testimonials-title">
+    <!-- ========== OPINIONES ========== -->
+    <section class="section" id="testimonials">
       <div class="container">
-        <!-- <header> dentro de una sección es la cabecera de ESA sección; no es el header de la página -->
-        <header class="section-header">
-          <p class="section-tag">Opiniones</p>
-          <h2 class="section-title" id="testimonials-title">Lo que dice nuestra comunidad</h2>
-        </header>
+        <p class="section-tag">Opiniones</p>
+        <h2 class="section-title">Lo que dice nuestra comunidad</h2>
 
-        <!-- La pista del carrusel. En móvil se desliza de lado (overflow-x + scroll-snap en el CSS).
-             tabindex="0" permite enfocarla con Tab y moverla con las flechas del teclado.
-             role="region" con aria-label le da un nombre al área que se desliza -->
-        <div class="carousel-track" role="region" aria-label="Opiniones de la comunidad" tabindex="0">
-          <!-- Cada opinión es un <article> porque tiene sentido por sí sola, aunque la saquen de la página.
-               El id="testimonial-1" es el destino del indicador "1" (no lo uso para dar estilos) -->
-          <article class="testimonial-card testimonial-card--featured" id="testimonial-1">
-            <!-- <figure> agrupa la cita con su autor; <figcaption> dice quién lo dijo -->
-            <figure class="testimonial-figure">
+        <!-- En celular este div se desliza de lado (es el carrusel) -->
+        <div class="carousel">
+          <!-- Cada opinión es un article. El id es para que el botón "1" llegue a esta tarjeta -->
+          <article class="testimonial-card testimonial-card-featured" id="testimonial-1">
+            <figure>
               <figcaption class="testimonial-author">
-                <!-- Avatar con iniciales: es decorativo porque el nombre ya está escrito al lado -->
                 <span class="avatar" aria-hidden="true">LM</span>
-                <strong class="author-name">Laura Mejía</strong>
-                <span class="author-role">Diseñadora freelance</span>
+                <div>
+                  <p class="author-name">Laura Mejía</p>
+                  <p class="author-role">Diseñadora freelance</p>
+                </div>
               </figcaption>
-              <!-- <blockquote> porque son palabras textuales de otra persona -->
+              <!-- blockquote porque es una cita, lo que dijo la persona -->
               <blockquote class="testimonial-quote">
-                <p>“Desde que trabajo en Altura soy el doble de productiva. Y el café es buenísimo.”</p>
+                <p>"Desde que trabajo en Altura soy el doble de productiva. Y el café es buenísimo."</p>
               </blockquote>
             </figure>
           </article>
 
           <article class="testimonial-card" id="testimonial-2">
-            <figure class="testimonial-figure">
+            <figure>
               <figcaption class="testimonial-author">
                 <span class="avatar" aria-hidden="true">AC</span>
-                <strong class="author-name">Andrés Cardona</strong>
-                <span class="author-role">CEO de una startup</span>
+                <div>
+                  <p class="author-name">Andrés Cardona</p>
+                  <p class="author-role">CEO de una startup</p>
+                </div>
               </figcaption>
               <blockquote class="testimonial-quote">
-                <p>“Pasamos de tres a doce personas sin cambiar de oficina. Crecieron con nosotros.”</p>
+                <p>"Pasamos de tres a doce personas sin cambiar de oficina. Crecieron con nosotros."</p>
               </blockquote>
             </figure>
           </article>
 
           <article class="testimonial-card" id="testimonial-3">
-            <figure class="testimonial-figure">
+            <figure>
               <figcaption class="testimonial-author">
                 <span class="avatar" aria-hidden="true">SR</span>
-                <strong class="author-name">Sofía Rendón</strong>
-                <span class="author-role">Desarrolladora remota</span>
+                <div>
+                  <p class="author-name">Sofía Rendón</p>
+                  <p class="author-role">Desarrolladora remota</p>
+                </div>
               </figcaption>
               <blockquote class="testimonial-quote">
-                <p>“Encontré una comunidad increíble. Ya no trabajo sola desde la casa.”</p>
+                <p>"Encontré una comunidad increíble. Ya no trabajo sola desde la casa."</p>
               </blockquote>
             </figure>
           </article>
         </div>
 
-        <!-- Indicadores: son enlaces de ancla (#testimonial-1...). Al hacer clic, el navegador desplaza
-             el carrusel hasta esa tarjeta; esto lo hace el navegador solo, sin JavaScript.
-             aria-label porque "1", "2" y "3" solos no dicen nada al lector de pantalla -->
-        <nav class="carousel-dots" aria-label="Elegir opinión">
-          <a class="carousel-dot" href="#testimonial-1" aria-label="Ver opinión 1">1</a>
-          <a class="carousel-dot" href="#testimonial-2" aria-label="Ver opinión 2">2</a>
-          <a class="carousel-dot" href="#testimonial-3" aria-label="Ver opinión 3">3</a>
+        <!-- Los botones 1, 2 y 3 son enlaces a cada tarjeta. Al darles clic el carrusel se mueve solo -->
+        <nav class="carousel-dots" aria-label="Opiniones">
+          <a class="carousel-dot" href="#testimonial-1" aria-label="Opinión 1">1</a>
+          <a class="carousel-dot" href="#testimonial-2" aria-label="Opinión 2">2</a>
+          <a class="carousel-dot" href="#testimonial-3" aria-label="Opinión 3">3</a>
         </nav>
       </div>
     </section>
 
-    <!-- =====================================================
-         PRECIOS (plus)
-         ===================================================== -->
-    <section class="pricing section" id="pricing" aria-labelledby="pricing-title">
+    <!-- ========== PRECIOS (PLUS) ========== -->
+    <section class="section" id="pricing">
       <div class="container">
-        <header class="section-header section-header--center">
+        <div class="pricing-header">
           <p class="section-tag">Precios</p>
-          <h2 class="section-title" id="pricing-title">Elige el plan que se ajusta a ti</h2>
-        </header>
+          <h2 class="section-title">Elige el plan que se ajusta a ti</h2>
+        </div>
 
-        <!-- Lista de 3 planes: una columna en móvil y tres desde 1024px (CSS Grid) -->
         <ul class="pricing-grid">
           <li class="pricing-card">
             <h3 class="plan-name">Flexible</h3>
-            <!-- <strong> marca el precio como lo más importante de la tarjeta -->
-            <p class="price"><strong class="price-amount">$350.000</strong> <span class="price-period">COP / mes</span></p>
-            <!-- Lista dentro de la lista: los beneficios también son elementos del mismo tipo -->
+            <p class="price"><strong class="price-amount">$350.000</strong> COP / mes</p>
             <ul class="plan-features">
               <li>10 días al mes</li>
               <li>Internet y café incluidos</li>
               <li>Acceso a las 3 sedes</li>
             </ul>
-            <!-- Es <a> y no <button> porque lleva a #faq (navega), aunque se vea como botón -->
             <a class="btn btn-outline" href="#faq">Quiero este plan</a>
           </li>
 
-          <!-- Plan destacado: la segunda clase (la de "featured") cambia los colores sin repetir los estilos base -->
-          <li class="pricing-card pricing-card--featured">
+          <li class="pricing-card pricing-card-featured">
             <h3 class="plan-name">Equipo <span class="badge">Más elegido</span></h3>
-            <p class="price"><strong class="price-amount">$1.200.000</strong> <span class="price-period">COP / mes</span></p>
+            <p class="price"><strong class="price-amount">$1.200.000</strong> COP / mes</p>
             <ul class="plan-features">
               <li>Oficina privada para 4 personas</li>
               <li>10 horas de sala de reunión</li>
@@ -305,7 +252,7 @@
 
           <li class="pricing-card">
             <h3 class="plan-name">Empresa</h3>
-            <p class="price"><strong class="price-amount">$2.500.000</strong> <span class="price-period">COP / mes</span></p>
+            <p class="price"><strong class="price-amount">$2.500.000</strong> COP / mes</p>
             <ul class="plan-features">
               <li>Piso privado para 10 personas</li>
               <li>Salas de reunión ilimitadas</li>
@@ -319,22 +266,20 @@
 
   </main>
 
-  <!-- =====================================================
-       PIE DE PÁGINA
-       ===================================================== -->
+  <!-- ========== PIE DE PÁGINA ========== -->
   <footer class="site-footer">
     <div class="container footer-inner">
       <p class="footer-copy">© 2026 Altura Cowork. Todos los derechos reservados.</p>
-      <!-- Segundo <nav>: lleva un aria-label distinto para que no se confunda con el principal -->
       <nav aria-label="Enlaces del pie de página">
         <ul class="footer-list">
           <li><a class="footer-link" href="#about">Nosotros</a></li>
           <li><a class="footer-link" href="#spaces">Espacios</a></li>
           <li><a class="footer-link" href="#testimonials">Opiniones</a></li>
-          <li><a class="footer-link" href="#home">Volver arriba <span aria-hidden="true">↑</span></a></li>
+          <li><a class="footer-link" href="#home">Volver arriba ↑</a></li>
         </ul>
       </nav>
     </div>
   </footer>
+
 </body>
 </html>
