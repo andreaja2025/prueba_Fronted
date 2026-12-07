@@ -169,3 +169,241 @@ section[id],
   border: 0;
 }
 
+/* ---------- 4. Botones y formularios ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem; /* 44px de área táctil */
+  padding: 0.625rem 1.5rem;
+  border: 2px solid transparent;
+  border-radius: var(--radius-pill);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-align: center;
+  transition: background-color var(--transition), color var(--transition),
+    border-color var(--transition), transform var(--transition);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-primary {
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-accent-hover);
+}
+
+.btn-outline {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.btn-outline:hover {
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.btn-dark {
+  background-color: var(--color-on-accent);
+  color: var(--color-text);
+}
+
+.btn-dark:hover {
+  background-color: var(--color-surface);
+}
+
+/* Móvil: input y botón apilados a ancho completo */
+.email-form {
+  display: grid;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.form-input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.625rem 1.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background-color: rgba(26, 37, 53, 0.6);
+  transition: border-color var(--transition);
+}
+
+.form-input::placeholder {
+  color: var(--color-muted);
+}
+
+.form-input:hover,
+.form-input:focus-visible {
+  border-color: var(--color-accent);
+}
+
+.form-error {
+  display: none;
+  padding-inline: 1.25rem;
+  color: var(--color-error);
+  font-size: 0.8125rem;
+}
+
+/* Feedback solo con CSS: aparece cuando el correo no es válido */
+.form-input:user-invalid {
+  border-color: var(--color-error);
+}
+
+.form-input:user-invalid ~ .form-error {
+  display: block;
+}
+
+/* Respaldo para navegadores sin :user-invalid */
+@supports not selector(:user-invalid) {
+  .form-input:invalid:not(:placeholder-shown) {
+    border-color: var(--color-error);
+  }
+
+  .form-input:invalid:not(:placeholder-shown) ~ .form-error {
+    display: block;
+  }
+}
+
+/* ---------- 5. Encabezado y menú ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid var(--color-border);
+  background-color: rgba(15, 23, 32, 0.92);
+  backdrop-filter: blur(8px);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: var(--header-height);
+}
+
+.logo {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.375rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.logo-tag {
+  color: var(--color-accent);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+/* Menú móvil sin JavaScript: checkbox oculto + label que lo activa */
+.nav-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.125rem;
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-pill);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.nav-toggle:hover {
+  background-color: var(--color-accent-soft);
+}
+
+.nav-toggle:active {
+  transform: scale(0.97);
+}
+
+.nav-toggle-input:focus-visible + .nav-toggle {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.nav-toggle-input:checked + .nav-toggle {
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.nav-list {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  flex-direction: column;
+  padding: 0.5rem 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--color-border);
+  background-color: var(--color-bg);
+}
+
+.nav-toggle-input:checked ~ .nav-list {
+  display: flex;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: 0.75rem;
+  border-radius: var(--radius-pill);
+  color: var(--color-muted);
+  font-size: 0.9375rem;
+  transition: color var(--transition), background-color var(--transition);
+}
+
+.nav-link:hover {
+  color: var(--color-text);
+  background-color: var(--color-accent-soft);
+}
+
+.nav-link:active {
+  color: var(--color-accent);
+}
+
+/* ---------- 6. Hero ---------- */
+/* Decoración solo con CSS: resplandor radial + líneas diagonales */
+.hero {
+  padding-block: clamp(4rem, 12vw, 8rem);
+  text-align: center;
+  background-color: var(--color-bg);
+  background-image:
+    radial-gradient(circle at 50% 25%, rgba(255, 179, 71, 0.18), transparent 55%),
+    repeating-linear-gradient(135deg, rgba(148, 163, 184, 0.06) 0 1px, transparent 1px 48px);
+}
+
+.hero-content {
+  max-width: 44rem;
+}
+
+.hero-title {
+  margin-bottom: 1.25rem;
+  font-size: clamp(2rem, 1.3rem + 3.5vw, 3.5rem);
+}
+
+.hero-title-accent {
+  color: var(--color-accent);
+}
+
+.hero-text {
+  max-width: 34rem;
+  margin: 0 auto 2rem;
+  font-size: clamp(0.9375rem, 0.9rem + 0.3vw, 1.0625rem);
+}
+
+.hero-form {
+  max-width: 28rem;
+  margin-inline: auto;
+}
+
