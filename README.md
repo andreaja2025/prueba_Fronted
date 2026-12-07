@@ -10,7 +10,7 @@ La hice con HTML y CSS, sin Bootstrap ni Tailwind y sin JavaScript. Para verla s
 index.html
 css/styles.css
 assets/img/coworking.png
-assets/icons/   (menu, monitor, key y users en .svg)
+assets/icons/   (menu, monitor, key y users en .png)
 ```
 
 Los íconos los descargué de Lucide y la imagen de "Nosotros" la saqué del diseño de referencia.
