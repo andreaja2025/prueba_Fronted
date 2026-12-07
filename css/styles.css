@@ -551,3 +551,158 @@ section[id],
   margin-bottom: 1.5rem;
 }
 
+/* ---------- 10. Opiniones (carrusel) ---------- */
+/* Móvil: carrusel horizontal con scroll-snap, sin JavaScript */
+.carousel-track {
+  display: flex;
+  gap: 1rem;
+  padding-bottom: 0.5rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+}
+
+.testimonial-card {
+  flex: 0 0 85%;
+  padding: 1.5rem;
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface);
+  scroll-snap-align: start;
+  transition: transform var(--transition);
+}
+
+.testimonial-card:hover {
+  transform: translateY(-4px);
+}
+
+.testimonial-figure {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.testimonial-author {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 0.75rem;
+  align-items: center;
+}
+
+.avatar {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.author-name {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.author-role {
+  color: var(--color-muted);
+  font-size: 0.8125rem;
+}
+
+.testimonial-quote p {
+  font-size: 0.9375rem;
+}
+
+/* Tarjeta destacada en ámbar */
+.testimonial-card--featured {
+  background-color: var(--color-accent);
+}
+
+.testimonial-card--featured .author-name,
+.testimonial-card--featured .author-role,
+.testimonial-card--featured .testimonial-quote p {
+  color: var(--color-on-accent);
+}
+
+.testimonial-card--featured .avatar {
+  background-color: var(--color-on-accent);
+  color: var(--color-accent);
+}
+
+/* Indicadores: enlaces a cada tarjeta */
+.carousel-dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.carousel-dot {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background-color: var(--color-surface);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  transition: background-color var(--transition), color var(--transition),
+    transform var(--transition);
+}
+
+.carousel-dot:hover {
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.carousel-dot:active {
+  transform: scale(0.92);
+}
+
+/* ---------- 11. Pie de página ---------- */
+.site-footer {
+  padding-block: 2rem;
+  border-top: 1px solid var(--color-border);
+  background-color: var(--color-footer);
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  text-align: center;
+}
+
+.footer-copy {
+  font-size: 0.8125rem;
+}
+
+.footer-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1rem;
+}
+
+.footer-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--color-muted);
+  font-size: 0.8125rem;
+  transition: color var(--transition);
+}
+
+.footer-link:hover {
+  color: var(--color-accent);
+}
+
+.footer-link:active {
+  color: var(--color-text);
+}
+
