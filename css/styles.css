@@ -1,8 +1,13 @@
 /* =========================================================
    Altura Cowork · styles.css
-   Enfoque mobile-first: los estilos base son para celular y
-   las media queries (min-width) van al final del archivo.
 
+   MOBILE-FIRST: primero escribo los estilos para celular (sin
+   media query) y al final, con @media (min-width: ...), voy
+   agregando lo que cambia cuando la pantalla crece.
+   Así el celular, que es el dispositivo más limitado, no tiene
+   que procesar reglas de escritorio que luego se pisan.
+
+   Índice
    1. Tokens del sistema de diseño
    2. Reset
    3. Base y utilidades
@@ -18,31 +23,42 @@
    13. Responsive (768px y 1024px)
    ========================================================= */
 
-/* ---------- 1. Tokens del sistema de diseño ---------- */
+/* ---------- 1. Tokens del sistema de diseño ----------
+   Todos los colores y medidas del diseño viven aquí, en :root.
+   Si marca cambia el ámbar, se cambia en UNA línea y se actualiza
+   todo el sitio. En el resto del archivo no escribo colores a mano,
+   uso var(--nombre). */
 :root {
-  --color-bg: #0F1720;
-  --color-surface: #1A2535;
-  --color-footer: #131D2A;
-  --color-accent: #FFB347;
-  --color-accent-hover: #FFC46E;
-  --color-accent-soft: rgba(255, 179, 71, 0.15);
-  --color-text: #FFFFFF;
-  --color-muted: #94A3B8;
-  --color-on-accent: #0F1720;
-  --color-error: #FF6B6B;
-  --color-border: rgba(148, 163, 184, 0.2);
+  --color-bg: #0F1720;          /* fondo general */
+  --color-surface: #1A2535;     /* tarjetas */
+  --color-footer: #131D2A;      /* pie de página */
+  --color-accent: #FFB347;      /* ámbar: botones, íconos, etiquetas */
+  --color-accent-hover: #FFC46E;          /* ámbar un poco más claro para el hover */
+  --color-accent-soft: rgba(255, 179, 71, 0.15); /* ámbar transparente para fondos de etiquetas */
+  --color-text: #FFFFFF;        /* títulos y texto principal */
+  --color-muted: #94A3B8;       /* párrafos secundarios */
+  --color-on-accent: #0F1720;   /* texto encima del ámbar (oscuro para que se lea) */
+  --color-error: #FF6B6B;       /* correo inválido */
+  --color-border: rgba(148, 163, 184, 0.2); /* líneas divisorias suaves */
 
+  /* Si Poppins no carga, se usa la fuente del sistema */
   --font-base: "Poppins", system-ui, sans-serif;
 
-  --radius-pill: 999px;
+  --radius-pill: 999px;   /* un radio enorme deja los extremos totalmente redondos (forma de píldora) */
   --radius-card: 20px;
 
-  --header-height: 4.5rem;
-  --container-width: 70rem;
-  --transition: 0.2s ease;
+  --header-height: 4.5rem;     /* lo reutilizo en el header y en scroll-margin-top */
+  --container-width: 70rem;    /* ancho máximo del contenido en pantallas grandes */
+  --transition: 0.2s ease;     /* misma velocidad en todas las animaciones */
 }
 
-/* ---------- 2. Reset ---------- */
+/* ---------- 2. Reset ----------
+   Cada navegador trae márgenes y tamaños distintos por defecto.
+   El reset los deja en cero para partir de lo mismo en todos. */
+
+/* box-sizing: border-box hace que el padding y el borde queden DENTRO del ancho.
+   Sin esto, un elemento con width: 100% + padding se sale de la pantalla
+   (y aparece scroll horizontal). */
 *,
 *::before,
 *::after {
@@ -51,16 +67,21 @@
   padding: 0;
 }
 
+/* Al hacer clic en un enlace del menú, la página se desliza en lugar de saltar */
 html {
   scroll-behavior: smooth;
 }
 
+/* Hay personas a las que las animaciones les causan mareo y lo configuran
+   en su sistema; en ese caso quito el desplazamiento suave */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 }
 
+/* Las imágenes nunca son más anchas que su contenedor (evita desbordes en celular).
+   display: block quita el espacio fantasma que queda debajo de las imágenes "inline" */
 img,
 svg {
   display: block;
@@ -68,6 +89,7 @@ svg {
   height: auto;
 }
 
+/* Quito las viñetas: uso <ul> por semántica, no por el punto */
 ul {
   list-style: none;
 }
@@ -77,6 +99,7 @@ a {
   text-decoration: none;
 }
 
+/* Los inputs y botones no heredan la fuente por defecto; así usan Poppins */
 button,
 input {
   font: inherit;
@@ -89,9 +112,9 @@ button {
 
 /* ---------- 3. Base y utilidades ---------- */
 body {
-  min-width: 320px;
+  min-width: 320px; /* el celular más pequeño que pide el enunciado */
   font-family: var(--font-base);
-  font-size: 1rem;
+  font-size: 1rem;  /* rem = relativo a la fuente del navegador; si la persona la agranda, todo crece */
   line-height: 1.6;
   background-color: var(--color-bg);
   color: var(--color-text);
@@ -100,7 +123,7 @@ body {
 h1,
 h2,
 h3 {
-  line-height: 1.2;
+  line-height: 1.2; /* los títulos grandes con 1.6 quedan muy separados entre líneas */
   font-weight: 700;
 }
 
@@ -108,29 +131,39 @@ p {
   color: var(--color-muted);
 }
 
-/* Foco visible y con buen contraste para navegar con teclado */
+/* :focus-visible solo aparece cuando se navega con TECLADO (no al hacer clic con el mouse).
+   El contorno ámbar sobre fondo oscuro tiene buen contraste, y outline-offset
+   lo separa un poco para que no se pegue al elemento. */
 :focus-visible {
   outline: 3px solid var(--color-accent);
   outline-offset: 3px;
 }
 
-/* El header es fijo: las secciones dejan espacio al llegar por un enlace */
+/* El header es fijo (sticky) y tapa los primeros píxeles de cada sección al llegar
+   por un enlace. scroll-margin-top deja ese espacio libre arriba.
+   Uso section[id] (selector de atributo) y no #about, #spaces...: el enunciado
+   prohíbe estilizar con selectores de id. */
 section[id],
 .testimonial-card {
   scroll-margin-top: var(--header-height);
 }
 
+/* Contenedor centrado: en celular deja 1.25rem a cada lado (100% - 2.5rem)
+   y en pantallas grandes no pasa de 70rem. min() escoge el menor de los dos. */
 .container {
   width: min(100% - 2.5rem, var(--container-width));
   margin-inline: auto;
 }
 
+/* clamp(mínimo, ideal, máximo): el espacio crece con la pantalla (8vw)
+   pero nunca baja de 3.5rem ni pasa de 6rem. Sin media queries. */
 .section {
   padding-block: clamp(3.5rem, 8vw, 6rem);
 }
 
+/* Etiqueta pequeña tipo "NOSOTROS" que va encima de cada título */
 .section-tag {
-  display: inline-block;
+  display: inline-block; /* para que el fondo ocupe solo el ancho del texto */
   margin-bottom: 1rem;
   padding: 0.25rem 0.75rem;
   border-radius: var(--radius-pill);
@@ -139,16 +172,17 @@ section[id],
   font-size: 0.6875rem;
   font-weight: 600;
   letter-spacing: 0.08em;
-  text-transform: uppercase;
+  text-transform: uppercase; /* en el HTML está escrito normal; las mayúsculas son solo visuales */
 }
 
+/* El título crece con la pantalla: mínimo 1.5rem, máximo 2.25rem */
 .section-title {
   margin-bottom: 1rem;
   font-size: clamp(1.5rem, 1.1rem + 2vw, 2.25rem);
 }
 
 .section-text {
-  max-width: 34rem;
+  max-width: 34rem; /* líneas muy largas cansan al leer */
   margin-bottom: 1.5rem;
 }
 
@@ -156,7 +190,9 @@ section[id],
   margin-bottom: 2rem;
 }
 
-/* Oculta el texto a la vista, pero lo deja para lectores de pantalla */
+/* Oculta algo a la vista pero NO al lector de pantalla.
+   Lo uso en los <label> de los correos y en el checkbox del menú.
+   No uso display: none porque eso también lo esconde del lector y del teclado. */
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -170,14 +206,17 @@ section[id],
 }
 
 /* ---------- 4. Botones y formularios ---------- */
+
+/* .btn tiene lo común a todos los botones; .btn-primary, .btn-outline y .btn-dark
+   solo cambian los colores. Así no repito padding, radio y transiciones. */
 .btn {
-  display: inline-flex;
+  display: inline-flex;      /* flex para centrar texto y flecha en línea */
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  min-height: 2.75rem; /* 44px de área táctil */
+  min-height: 2.75rem;       /* 44px: el mínimo recomendado para tocar con el dedo */
   padding: 0.625rem 1.5rem;
-  border: 2px solid transparent;
+  border: 2px solid transparent; /* borde invisible para que todos midan igual que .btn-outline */
   border-radius: var(--radius-pill);
   font-size: 0.9375rem;
   font-weight: 600;
@@ -186,6 +225,7 @@ section[id],
     border-color var(--transition), transform var(--transition);
 }
 
+/* :active = mientras se mantiene presionado. Se encoge un poco, como un botón físico */
 .btn:active {
   transform: scale(0.97);
 }
@@ -199,6 +239,7 @@ section[id],
   background-color: var(--color-accent-hover);
 }
 
+/* Botón de solo borde (planes Flexible y Empresa); al pasar el mouse se rellena */
 .btn-outline {
   border-color: var(--color-accent);
   color: var(--color-accent);
@@ -209,6 +250,7 @@ section[id],
   color: var(--color-on-accent);
 }
 
+/* Botón oscuro para el plan destacado (que tiene fondo ámbar) */
 .btn-dark {
   background-color: var(--color-on-accent);
   color: var(--color-text);
@@ -218,7 +260,8 @@ section[id],
   background-color: var(--color-surface);
 }
 
-/* Móvil: input y botón apilados a ancho completo */
+/* Formulario en celular: input y botón uno debajo del otro, a ancho completo.
+   Uso grid con una sola columna; en 768px le agrego una segunda columna (sección 13). */
 .email-form {
   display: grid;
   gap: 0.75rem;
@@ -227,7 +270,7 @@ section[id],
 
 .form-input {
   width: 100%;
-  min-height: 2.75rem;
+  min-height: 2.75rem; /* 44px, igual que los botones */
   padding: 0.625rem 1.25rem;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-pill);
@@ -244,6 +287,7 @@ section[id],
   border-color: var(--color-accent);
 }
 
+/* El mensaje de error está en el HTML pero oculto por defecto */
 .form-error {
   display: none;
   padding-inline: 1.25rem;
@@ -251,16 +295,23 @@ section[id],
   font-size: 0.8125rem;
 }
 
-/* Feedback solo con CSS: aparece cuando el correo no es válido */
+/* VALIDACIÓN SOLO CON CSS
+   :user-invalid se activa cuando el correo está mal PERO solo después de que la
+   persona interactuó con el campo. Con :invalid a secas el campo saldría rojo
+   desde que carga la página (porque está vacío y es required), y eso se ve como
+   un error que la persona no cometió. */
 .form-input:user-invalid {
   border-color: var(--color-error);
 }
 
+/* ~ es el "hermano siguiente": el <p class="form-error"> que viene después del input.
+   Por eso en el HTML el mensaje va DESPUÉS del input; si fuera antes, este selector no lo alcanzaría. */
 .form-input:user-invalid ~ .form-error {
   display: block;
 }
 
-/* Respaldo para navegadores sin :user-invalid */
+/* Plan B para navegadores viejos que no conocen :user-invalid.
+   :not(:placeholder-shown) significa "ya escribieron algo", así no sale rojo vacío. */
 @supports not selector(:user-invalid) {
   .form-input:invalid:not(:placeholder-shown) {
     border-color: var(--color-error);
@@ -272,15 +323,20 @@ section[id],
 }
 
 /* ---------- 5. Encabezado y menú ---------- */
+
+/* sticky: el header se queda pegado arriba al hacer scroll.
+   A diferencia de fixed, no se sale del flujo y no tapa el hero al cargar.
+   z-index lo pone por encima de las tarjetas cuando pasan por debajo. */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 10;
   border-bottom: 1px solid var(--color-border);
-  background-color: rgba(15, 23, 32, 0.92);
-  backdrop-filter: blur(8px);
+  background-color: rgba(15, 23, 32, 0.92); /* casi opaco para que el texto de abajo no estorbe */
+  backdrop-filter: blur(8px);                 /* desenfoca lo que pasa por detrás */
 }
 
+/* Flexbox: logo a la izquierda y menú a la derecha (space-between) */
 .header-inner {
   display: flex;
   align-items: center;
@@ -291,7 +347,7 @@ section[id],
 
 .logo {
   display: inline-flex;
-  align-items: baseline;
+  align-items: baseline; /* "Altura" y "Cowork" quedan sobre la misma línea de base aunque tengan tamaños distintos */
   gap: 0.375rem;
   font-size: 1.25rem;
   font-weight: 700;
@@ -303,7 +359,9 @@ section[id],
   font-weight: 500;
 }
 
-/* Menú móvil sin JavaScript: checkbox oculto + label que lo activa */
+/* MENÚ MÓVIL SIN JAVASCRIPT
+   .nav-toggle es el <label> que se ve como botón "Menú".
+   Al hacer clic marca/desmarca el checkbox oculto (está conectado por for/id). */
 .nav-toggle {
   display: inline-flex;
   align-items: center;
@@ -314,7 +372,7 @@ section[id],
   border-radius: var(--radius-pill);
   font-size: 0.875rem;
   font-weight: 500;
-  cursor: pointer;
+  cursor: pointer; /* un label no muestra la manito por defecto */
   transition: background-color var(--transition), color var(--transition);
 }
 
@@ -326,20 +384,26 @@ section[id],
   transform: scale(0.97);
 }
 
+/* El checkbox recibe el foco pero está oculto, así que el contorno de foco
+   se lo pongo al label que está justo después (+ = hermano inmediato) */
 .nav-toggle-input:focus-visible + .nav-toggle {
   outline: 3px solid var(--color-accent);
   outline-offset: 3px;
 }
 
+/* Cuando el menú está abierto, el botón se pinta de ámbar para que se note */
 .nav-toggle-input:checked + .nav-toggle {
   background-color: var(--color-accent);
   color: var(--color-on-accent);
 }
 
+/* En celular la lista está oculta y, al abrirse, aparece debajo del header
+   ocupando todo el ancho. position: absolute toma como referencia el header
+   (porque sticky también cuenta como "posicionado"). */
 .nav-list {
   display: none;
   position: absolute;
-  top: 100%;
+  top: 100%;   /* justo debajo del header */
   left: 0;
   right: 0;
   flex-direction: column;
@@ -348,10 +412,13 @@ section[id],
   background-color: var(--color-bg);
 }
 
+/* LA CLAVE DEL MENÚ: si el checkbox está marcado (:checked),
+   muestra la lista que viene después (~). Esto reemplaza el JavaScript. */
 .nav-toggle-input:checked ~ .nav-list {
   display: flex;
 }
 
+/* Cada enlace mide mínimo 44px de alto para tocarlo fácil con el dedo */
 .nav-link {
   display: flex;
   align-items: center;
@@ -373,7 +440,12 @@ section[id],
 }
 
 /* ---------- 6. Hero ---------- */
-/* Decoración solo con CSS: resplandor radial + líneas diagonales */
+
+/* La decoración es SOLO CSS, sin imágenes (lo pide el enunciado).
+   Se apilan dos fondos; el primero de la lista queda encima:
+   1. radial-gradient: un círculo de luz ámbar que se desvanece a transparente (el resplandor).
+   2. repeating-linear-gradient a 135°: una línea de 1px cada 48px, en diagonal.
+      "0 1px" es la línea y "1px 48px" es el espacio transparente; el patrón se repite solo. */
 .hero {
   padding-block: clamp(4rem, 12vw, 8rem);
   text-align: center;
@@ -387,6 +459,7 @@ section[id],
   max-width: 44rem;
 }
 
+/* El título principal va de 2rem en celular a 3.5rem en escritorio */
 .hero-title {
   margin-bottom: 1.25rem;
   font-size: clamp(2rem, 1.3rem + 3.5vw, 3.5rem);
@@ -398,7 +471,7 @@ section[id],
 
 .hero-text {
   max-width: 34rem;
-  margin: 0 auto 2rem;
+  margin: 0 auto 2rem; /* auto a los lados lo centra */
   font-size: clamp(0.9375rem, 0.9rem + 0.3vw, 1.0625rem);
 }
 
@@ -408,10 +481,12 @@ section[id],
 }
 
 /* ---------- 7. Nosotros ---------- */
+
+/* En celular es una sola columna (el grid apila); en 768px pasa a dos columnas */
 .about-grid {
   display: grid;
   gap: 2.5rem;
-  align-items: center;
+  align-items: center; /* texto e imagen centrados verticalmente entre sí */
 }
 
 .about-image {
@@ -430,14 +505,16 @@ section[id],
   gap: 1rem;
 }
 
-/* Ícono a la izquierda ocupando dos filas; título y texto a la derecha */
+/* Tarjeta con grid de 2 columnas: el ícono (auto = lo que mida) y el texto (1fr = el resto).
+   El ícono ocupa 2 filas (grid-row: span 2) para quedar al lado del título Y del párrafo.
+   Así no necesito un <div> extra para agrupar título y texto. */
 .space-card {
   display: grid;
   grid-template-columns: auto 1fr;
   column-gap: 1rem;
   row-gap: 0.25rem;
   padding: 1.25rem;
-  border: 1px solid transparent;
+  border: 1px solid transparent; /* reservo el borde para que no "salte" al aparecer en hover */
   border-radius: var(--radius-card);
   background-color: var(--color-surface);
   transition: border-color var(--transition), transform var(--transition);
@@ -445,9 +522,10 @@ section[id],
 
 .space-card:hover {
   border-color: var(--color-accent);
-  transform: translateY(-2px);
+  transform: translateY(-2px); /* sube 2px, da sensación de que se levanta */
 }
 
+/* Círculo ámbar con el ícono centrado (place-items centra en los dos ejes) */
 .space-icon {
   grid-row: span 2;
   display: grid;
@@ -456,7 +534,7 @@ section[id],
   height: 2.5rem;
   border-radius: 50%;
   background-color: var(--color-accent);
-  color: var(--color-on-accent);
+  color: var(--color-on-accent); /* el SVG usa currentColor, así que toma este color */
 }
 
 .space-icon svg {
@@ -483,6 +561,7 @@ section[id],
   margin-bottom: 1.5rem;
 }
 
+/* Línea divisoria entre preguntas; la primera también lleva línea arriba */
 .faq-item {
   border-bottom: 1px solid var(--color-border);
 }
@@ -491,6 +570,8 @@ section[id],
   border-top: 1px solid var(--color-border);
 }
 
+/* El <summary> es la parte que se toca para abrir. Con flex dejo la pregunta
+   a la izquierda y el círculo "+" a la derecha */
 .faq-question {
   display: flex;
   align-items: center;
@@ -500,16 +581,18 @@ section[id],
   padding-block: 1rem;
   font-size: 0.9375rem;
   font-weight: 500;
-  list-style: none;
+  list-style: none; /* quita el triángulo que trae <summary> por defecto */
   cursor: pointer;
   transition: color var(--transition);
 }
 
+/* Safari pone el triángulo de otra forma; esta regla lo quita allá */
 .faq-question::-webkit-details-marker {
   display: none;
 }
 
-/* Círculo ámbar con "+" que gira a "×" al abrir */
+/* El "+" lo creo con ::after (un elemento falso de CSS) para no ensuciar el HTML.
+   flex-shrink: 0 evita que el círculo se aplaste si la pregunta es larga. */
 .faq-question::after {
   content: "+";
   flex-shrink: 0;
@@ -533,6 +616,8 @@ section[id],
   transform: scale(0.9);
 }
 
+/* <details> recibe el atributo [open] cuando está abierto.
+   Giro el "+" 45° y queda convertido en una "×" para cerrar. */
 .faq-item[open] .faq-question::after {
   transform: rotate(45deg);
 }
@@ -551,19 +636,26 @@ section[id],
   margin-bottom: 1.5rem;
 }
 
-/* ---------- 10. Opiniones (carrusel) ---------- */
-/* Móvil: carrusel horizontal con scroll-snap, sin JavaScript */
+/* ---------- 10. Opiniones (carrusel) ----------
+   CARRUSEL SIN JAVASCRIPT
+   - display: flex pone las tarjetas en fila.
+   - overflow-x: auto permite deslizar de lado lo que no cabe.
+   - scroll-snap-type: x mandatory hace que, al soltar el dedo, el carrusel
+     "imante" la tarjeta más cercana en vez de quedar a medias.
+   - Cada tarjeta dice dónde se imanta con scroll-snap-align: start. */
 .carousel-track {
   display: flex;
   gap: 1rem;
-  padding-bottom: 0.5rem;
+  padding-bottom: 0.5rem;        /* espacio para la barra de scroll */
   overflow-x: auto;
-  overscroll-behavior-x: contain;
+  overscroll-behavior-x: contain; /* al llegar al final no "arrastra" la página entera */
   scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
+  scroll-behavior: smooth;        /* los indicadores mueven el carrusel deslizando, no saltando */
   scrollbar-width: thin;
 }
 
+/* flex: 0 0 85% = no crece, no se encoge, mide el 85% del carrusel.
+   Así se ve un pedazo de la siguiente tarjeta y la persona entiende que puede deslizar. */
 .testimonial-card {
   flex: 0 0 85%;
   padding: 1.5rem;
@@ -577,12 +669,14 @@ section[id],
   transform: translateY(-4px);
 }
 
+/* Flex en columna: autor arriba y cita abajo, con espacio entre los dos */
 .testimonial-figure {
   display: flex;
   flex-direction: column;
   gap: 1rem;
 }
 
+/* Autor: avatar en la primera columna ocupando 2 filas; nombre y cargo uno debajo del otro */
 .testimonial-author {
   display: grid;
   grid-template-columns: auto 1fr;
@@ -617,7 +711,8 @@ section[id],
   font-size: 0.9375rem;
 }
 
-/* Tarjeta destacada en ámbar */
+/* Tarjeta destacada (Laura): fondo ámbar, así que todo el texto pasa a oscuro
+   para que se lea. Los colores se invierten también en el avatar. */
 .testimonial-card--featured {
   background-color: var(--color-accent);
 }
@@ -633,7 +728,7 @@ section[id],
   color: var(--color-accent);
 }
 
-/* Indicadores: enlaces a cada tarjeta */
+/* Indicadores 1, 2, 3: círculos de 44px (el tamaño mínimo para tocar) */
 .carousel-dots {
   display: flex;
   justify-content: center;
@@ -670,6 +765,7 @@ section[id],
   background-color: var(--color-footer);
 }
 
+/* En celular: todo centrado y en columna. En 768px pasa a fila (sección 13) */
 .footer-inner {
   display: flex;
   flex-direction: column;
@@ -682,6 +778,7 @@ section[id],
   font-size: 0.8125rem;
 }
 
+/* flex-wrap: si los enlaces no caben en 320px, bajan a otra línea en vez de desbordarse */
 .footer-list {
   display: flex;
   flex-wrap: wrap;
@@ -711,12 +808,13 @@ section[id],
   text-align: center;
 }
 
-/* Móvil: una columna */
+/* Celular: una columna (grid apila las tarjetas) */
 .pricing-grid {
   display: grid;
   gap: 1.25rem;
 }
 
+/* Flex en columna para que el botón quede siempre abajo (ver margin-top: auto en .btn) */
 .pricing-card {
   display: flex;
   flex-direction: column;
@@ -728,6 +826,8 @@ section[id],
   transition: transform var(--transition), border-color var(--transition);
 }
 
+/* :focus-within se activa cuando algo DENTRO de la tarjeta tiene el foco (su botón).
+   Así, navegando con teclado, también se resalta la tarjeta completa. */
 .pricing-card:hover,
 .pricing-card:focus-within {
   border-color: var(--color-accent);
@@ -752,6 +852,7 @@ section[id],
   font-weight: 600;
 }
 
+/* baseline alinea "COP / mes" con la base del número grande, no con su centro */
 .price {
   display: flex;
   flex-wrap: wrap;
@@ -770,6 +871,8 @@ section[id],
   font-size: 0.8125rem;
 }
 
+/* flex-grow: 1 hace que la lista ocupe el espacio sobrante y empuje el botón al fondo.
+   Así los tres botones quedan a la misma altura aunque las listas midan distinto. */
 .plan-features {
   display: flex;
   flex-direction: column;
@@ -779,18 +882,20 @@ section[id],
   font-size: 0.875rem;
 }
 
+/* El chulito ✓ lo agrego con CSS: es decoración, no contenido */
 .plan-features li::before {
   content: "✓";
   margin-right: 0.5rem;
   color: var(--color-accent);
 }
 
-/* Plan destacado en ámbar */
+/* Plan destacado (Equipo): fondo ámbar y texto oscuro */
 .pricing-card--featured {
   background-color: var(--color-accent);
   color: var(--color-on-accent);
 }
 
+/* Sobre ámbar, un borde ámbar no se vería; uso blanco */
 .pricing-card--featured:hover,
 .pricing-card--featured:focus-within {
   border-color: var(--color-text);
@@ -803,12 +908,14 @@ section[id],
   color: var(--color-on-accent);
 }
 
-/* Sobre fondo ámbar el foco ámbar no se vería: se usa el oscuro */
+/* El contorno de foco general es ámbar: sobre esta tarjeta ámbar desaparecería.
+   Aquí lo cambio a oscuro para que quien navega con teclado vea dónde está. */
 .pricing-card--featured :focus-visible {
   outline-color: var(--color-on-accent);
 }
 
-/* Escritorio: tres columnas */
+/* Escritorio: las tres tarjetas en fila. repeat(3, 1fr) = 3 columnas iguales.
+   align-items: center + más padding hacen que la destacada sobresalga arriba y abajo. */
 @media (min-width: 1024px) {
   .pricing-grid {
     grid-template-columns: repeat(3, 1fr);
@@ -820,11 +927,14 @@ section[id],
   }
 }
 
-/* ---------- 13. Responsive ---------- */
+/* ---------- 13. Responsive ----------
+   Mobile-first: aquí solo va lo que CAMBIA al crecer la pantalla.
+   Uso min-width ("desde este ancho en adelante"). */
 
-/* Tablet: desde 768px */
+/* TABLET: desde 768px */
 @media (min-width: 768px) {
-  /* Menú en línea: se oculta el botón y la lista queda siempre visible */
+  /* Ya cabe el menú completo: escondo el botón "Menú" y muestro la lista en fila.
+     position: static la devuelve a su lugar normal dentro del header. */
   .nav-toggle {
     display: none;
   }
@@ -843,11 +953,14 @@ section[id],
     font-size: 0.875rem;
   }
 
+  /* El span del título pasa a block para que "Espacios que impulsan" quede en su
+     propia línea, como en el diseño de escritorio */
   .hero-title-accent {
     display: block;
   }
 
-  /* Formularios en una fila: input + botón, error debajo */
+  /* Formularios en fila: el input toma todo el espacio (1fr) y el botón lo que necesite (auto).
+     El mensaje de error ocupa las dos columnas (1 / -1 = de la primera línea a la última) */
   .email-form {
     grid-template-columns: 1fr auto;
   }
@@ -856,6 +969,7 @@ section[id],
     grid-column: 1 / -1;
   }
 
+  /* Los tres layouts de dos columnas iguales con CSS Grid (1fr 1fr) */
   .about-grid,
   .spaces-grid,
   .faq-grid {
@@ -863,14 +977,17 @@ section[id],
     gap: 3rem;
   }
 
+  /* En Espacios la intro se queda arriba en vez de centrarse con las tarjetas */
   .spaces-grid {
     align-items: start;
   }
 
+  /* En tablet caben más de una tarjeta y media */
   .testimonial-card {
     flex-basis: 60%;
   }
 
+  /* Pie de página en fila: copyright a la izquierda y enlaces a la derecha */
   .footer-inner {
     flex-direction: row;
     justify-content: space-between;
@@ -878,7 +995,7 @@ section[id],
   }
 }
 
-/* Escritorio: desde 1024px */
+/* ESCRITORIO: desde 1024px */
 @media (min-width: 1024px) {
   .nav-list {
     gap: 0.5rem;
@@ -890,7 +1007,8 @@ section[id],
     gap: 4rem;
   }
 
-  /* Las 3 opiniones visibles a la vez; los indicadores ya no hacen falta */
+  /* Ya caben las 3 opiniones: el carrusel deja de ser flex deslizable y pasa a ser
+     un grid de 3 columnas. Como ya no hay nada que deslizar, oculto los indicadores. */
   .carousel-track {
     display: grid;
     grid-template-columns: repeat(3, 1fr);

@@ -1,56 +1,63 @@
-# Altura Cowork · Landing page
+# Altura Cowork
 
-Simulacro de prueba técnica frontend (Coder Junior). Es una sola página (`index.html`) hecha con HTML semántico y CSS propio. Es mobile-first y no usa JavaScript.
+Landing page de Altura Cowork, hecha para el simulacro de la prueba técnica frontend de Riwi.
 
-## Cómo verla
+La hice con HTML y CSS propio, sin Bootstrap ni Tailwind y sin nada de JavaScript. Para verla solo hay que abrir `index.html` en el navegador.
 
-Abre `index.html` en el navegador. No hace falta instalar nada; la fuente Poppins se carga desde Google Fonts.
-
-## Estructura
+## Cómo está organizado
 
 ```
 index.html
-css/
-  styles.css        estilos ordenados por secciones con comentarios
-assets/
-  img/
-    coworking.svg   ilustración de la sección Nosotros
-  icons/            (los íconos van dentro del HTML como SVG)
+css/styles.css
+assets/img/coworking.png
+assets/icons/
 ```
 
-## Secciones
+En `styles.css` dejé un índice al principio y cada sección del sitio tiene su bloque de estilos, en el mismo orden en que aparece en la página. Las media queries quedaron todas al final. La imagen de "Nosotros" la saqué del diseño de referencia del PDF.
 
-| Sección | id |
-|---|---|
-| Encabezado | `#home` |
-| Hero | `#hero` |
-| Nosotros | `#about` |
-| Espacios | `#spaces` |
-| Preguntas frecuentes y boletín | `#faq` |
-| Opiniones | `#testimonials` |
-| Precios (plus) | `#pricing` |
+Los íconos los puse directamente dentro del HTML (son de Lucide), por eso la carpeta `icons` está vacía.
 
-## Decisiones técnicas
+## Cosas que me pueden preguntar
 
-**¿Por qué esa etiqueta y no un `<div>`?**
-- `<header>`, `<nav>`, `<main>`, `<section>` y `<footer>` son los landmarks, y un lector de pantalla puede saltar entre ellos.
-- Las preguntas usan `<details>` y `<summary>`, que se abren y cierran solos y funcionan con teclado.
-- Cada opinión es un `<article>` con `<figure>`: la cita va en `<blockquote>` y el autor en `<figcaption>`.
-- Los espacios y los precios son listas (`<ul>`) porque son grupos de elementos del mismo tipo.
-- Solo quedan `<div>` donde hacen falta para el layout, como el contenedor y las columnas del grid.
+### Por qué no usé div en todo
 
-**¿Cómo se resolvió el menú sin JavaScript?**
-El menú es un `<input type="checkbox">` oculto con `.visually-hidden` y un `<label>` que lo activa. Cuando el checkbox está marcado, `.nav-toggle-input:checked ~ .nav-list` muestra la lista. Como el checkbox sigue siendo enfocable, el menú también se abre con el teclado: Tab y luego espacio. Desde 768px el botón se oculta y la lista queda en línea.
+Usé `header`, `nav`, `main`, `section` y `footer` porque con eso el lector de pantalla entiende cómo está armada la página y la persona puede saltar directo al menú o al contenido. Con divs todo sería igual para el lector.
 
-**¿Y el carrusel?**
-En móvil, `.carousel-track` es un flex con `overflow-x: auto` y `scroll-snap-type: x mandatory`, así que cada tarjeta se ajusta al deslizar. Los indicadores 1, 2 y 3 son enlaces a `#testimonial-1`, `#testimonial-2` y `#testimonial-3`; el navegador desplaza el carrusel hasta esa tarjeta. Desde 1024px el carrusel pasa a ser un grid de 3 columnas y los indicadores se ocultan.
+Las preguntas frecuentes están con `details` y `summary` porque ya abren y cierran solas y funcionan con el teclado.
 
-**Otros detalles**
-- Todos los tokens del sistema de diseño están en `:root`.
-- El header es `sticky`. Por eso las secciones tienen `scroll-margin-top`, y el `html` usa `scroll-behavior: smooth`.
-- La decoración del hero se hace solo con CSS: `radial-gradient` para el resplandor y `repeating-linear-gradient` para las líneas diagonales.
-- El error del correo se muestra con `:user-invalid`. Si el navegador no lo soporta, se usa `:invalid:not(:placeholder-shown)` dentro de `@supports`.
-- Hay estados `:hover`, `:focus-visible` y `:active` con `transition`. En el plan destacado el foco es oscuro para que se vea sobre el ámbar.
-- Los títulos usan `clamp()`, los textos `rem` y los layouts `%` y `fr`.
-- Las media queries son `min-width` en 768px y 1024px.
-- No se usan `!important`, estilos en línea ni selectores por id para estilizar.
+Cada opinión es un `article`, con la cita dentro de un `blockquote` y el nombre de la persona en el `figcaption`.
+
+Los espacios y los planes son listas `ul` porque son varios elementos iguales.
+
+Los div que quedaron son los que necesité para el layout, por ejemplo el `.container` o las columnas del grid.
+
+### El menú sin JavaScript
+
+Usé un checkbox escondido y un `label` que funciona como el botón de "Menú". Cuando le das clic al label se marca el checkbox, y en el CSS tengo esto:
+
+```css
+.nav-toggle-input:checked ~ .nav-list {
+  display: flex;
+}
+```
+
+O sea, si el checkbox está marcado, se muestra la lista. El checkbox lo escondí con `.visually-hidden` y no con `display: none` para que se pueda abrir con Tab y la barra espaciadora. Desde 768px el botón desaparece y el menú queda en una sola fila.
+
+### El carrusel sin JavaScript
+
+En celular las tarjetas están en un flex con `overflow-x: auto`, así que se pueden deslizar de lado, y con `scroll-snap` cada tarjeta queda bien ubicada cuando sueltas el dedo. Los botones 1, 2 y 3 son enlaces normales a `#testimonial-1`, `#testimonial-2` y `#testimonial-3`, y el navegador mueve el carrusel hasta la tarjeta. En escritorio caben las tres, así que lo cambio a un grid de 3 columnas y escondo los botones.
+
+### Otras cosas
+
+- Los colores y medidas del diseño están como variables en `:root`, para cambiarlos en un solo lugar.
+- El header es `sticky`, entonces les puse `scroll-margin-top` a las secciones para que el header no tape el título cuando llegas desde el menú.
+- El fondo del hero es solo CSS: un `radial-gradient` para la luz y un `repeating-linear-gradient` para las líneas diagonales.
+- El error del correo sale con `:user-invalid`, que solo se activa después de que la persona escribió algo. Para navegadores que no lo soportan dejé `:invalid:not(:placeholder-shown)`.
+- Los títulos usan `clamp()` para crecer con la pantalla sin necesidad de media queries.
+- No usé `!important`, ni estilos en línea, ni selectores por id.
+
+## Lo que falta revisar
+
+- Pasarlo por validator.w3.org.
+- Probarlo en 320px para confirmar que no aparece scroll horizontal.
+- Recorrer toda la página solo con el teclado.
