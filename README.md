@@ -45,10 +45,10 @@ En el celular las tarjetas están en fila con `overflow-x: auto`, entonces se pu
 
 ### Pasarla por validator.w3.org.
 Primera prueba: 
-![Captura de pantalla](./assets/Screenshot From 2026-12-07.png)
+![Captura de pantalla](./assets/Screenshot%20From%202026-12-07.png)
 
 Correción de errores:
-![Captura de pantalla](./assets/Screenshot From 2026-12-073.png)
+![Captura de pantalla](./assets/Screenshot%20From%202026-12-073.png)
 ### Otras cosas
 
 - Los colores están como variables en `:root`.
