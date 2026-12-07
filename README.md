@@ -43,6 +43,12 @@ Desde 768px el botón se esconde y el menú queda en una fila.
 
 En el celular las tarjetas están en fila con `overflow-x: auto`, entonces se pueden deslizar, y `scroll-snap` las deja bien ubicadas. Los botones 1, 2 y 3 son enlaces a `#testimonial-1`, `#testimonial-2` y `#testimonial-3`. En escritorio se ven las tres tarjetas, así que escondo los botones.
 
+### Pasarla por validator.w3.org.
+Primera prueba: 
+![Captura de pantalla](./assets/Screenshot From 2026-12-07.png)
+
+Correción de errores:
+![Captura de pantalla](./assets/Screenshot From 2026-12-073.png)
 ### Otras cosas
 
 - Los colores están como variables en `:root`.
@@ -51,8 +57,4 @@ En el celular las tarjetas están en fila con `overflow-x: auto`, entonces se pu
 - Los títulos usan `clamp()` para cambiar de tamaño según la pantalla.
 - No usé `!important`, ni estilos en línea, ni selectores con id.
 
-## Pendiente
 
-- Pasarla por validator.w3.org
-- Probarla en 320px
-- Recorrerla solo con el teclado
