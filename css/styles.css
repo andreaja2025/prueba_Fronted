@@ -706,6 +706,120 @@ section[id],
   color: var(--color-text);
 }
 
+/* ---------- 12. Precios (plus) ---------- */
+.section-header--center {
+  text-align: center;
+}
+
+/* Móvil: una columna */
+.pricing-grid {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.pricing-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 2rem 1.5rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface);
+  transition: transform var(--transition), border-color var(--transition);
+}
+
+.pricing-card:hover,
+.pricing-card:focus-within {
+  border-color: var(--color-accent);
+  transform: translateY(-4px);
+}
+
+.plan-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.badge {
+  padding: 0.125rem 0.625rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-on-accent);
+  color: var(--color-accent);
+  font-size: 0.6875rem;
+  font-weight: 600;
+}
+
+.price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.375rem;
+  color: var(--color-text);
+}
+
+.price-amount {
+  font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+  font-weight: 700;
+}
+
+.price-period {
+  color: var(--color-muted);
+  font-size: 0.8125rem;
+}
+
+.plan-features {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  gap: 0.5rem;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+.plan-features li::before {
+  content: "✓";
+  margin-right: 0.5rem;
+  color: var(--color-accent);
+}
+
+/* Plan destacado en ámbar */
+.pricing-card--featured {
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.pricing-card--featured:hover,
+.pricing-card--featured:focus-within {
+  border-color: var(--color-text);
+}
+
+.pricing-card--featured .price,
+.pricing-card--featured .price-period,
+.pricing-card--featured .plan-features,
+.pricing-card--featured .plan-features li::before {
+  color: var(--color-on-accent);
+}
+
+/* Sobre fondo ámbar el foco ámbar no se vería: se usa el oscuro */
+.pricing-card--featured :focus-visible {
+  outline-color: var(--color-on-accent);
+}
+
+/* Escritorio: tres columnas */
+@media (min-width: 1024px) {
+  .pricing-grid {
+    grid-template-columns: repeat(3, 1fr);
+    align-items: center;
+  }
+
+  .pricing-card--featured {
+    padding-block: 2.75rem;
+  }
+}
+
 /* ---------- 13. Responsive ---------- */
 
 /* Tablet: desde 768px */
