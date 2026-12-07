@@ -558,6 +558,7 @@ section,
 
 .author-name {
   color: var(--color-text);
+  font-size: 1rem; /* es un h3, le bajo el tamaño para que no se vea tan grande */
   font-weight: 600;
 }
 
@@ -574,7 +575,8 @@ section,
   background-color: var(--color-accent);
 }
 
-.testimonial-card-featured p {
+.testimonial-card-featured p,
+.testimonial-card-featured .author-name {
   color: var(--color-on-accent);
 }
 
